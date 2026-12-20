@@ -1,0 +1,8 @@
+/* Original badge centered at (1500, 440) in the 1920 x 1820 background. */
+.greenblood-badge {
+  display: inline-block;
+  width: var(--badge-size, 140px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url("./gbs-mid.jpg") 89.705882% 12.698413% / 342.857143% auto no-repeat;
+}

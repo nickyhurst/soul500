@@ -1,0 +1,1 @@
+{"autoload":{"psr-4":{"App\\":"src/"}},"description":"PHP 8.4 API for the Northern Soul Top 500 React app.","name":"northern-soul/top-500-api","require":{"ext-json":"*","ext-pdo":"*","ext-pdo_mysql":"*","php":"^8.4"},"type":"project"}

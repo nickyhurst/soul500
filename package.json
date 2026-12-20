@@ -1,0 +1,1 @@
+{"dependencies":{"@fontsource-variable/dm-sans":"^5.3.1","@fontsource/anton":"^5.3.1","react":"^19.1.0","react-dom":"^19.1.0"},"devDependencies":{"@vitejs/plugin-react":"^4.4.1","vite":"^6.3.5"},"name":"northern-soul-top-500","private":true,"scripts":{"build":"vite build && node package-api.mjs","dev":"vite","preview":"vite preview"},"type":"module","version":"1.0.0"}

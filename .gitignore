@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+api/.env
+api/vendor/
+.DS_Store
+
+soul500-api/
+
+# Local previews, hosting diagnostics and credential copies
+/chart-preview.html
+/php-check/
+/php-check.zip
+.env.*
+!.env.example
+*.code-workspace
+*.log

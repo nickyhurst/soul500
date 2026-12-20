@@ -1,0 +1,179 @@
+﻿@font-face {
+  font-family: Anton;
+  src: url('@fontsource/anton/files/anton-latin-400-normal.woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+* { box-sizing: border-box }
+:root {
+  --ink: #101a16;
+  --paper: #faf6e9;
+  --gold: #ffbd26;
+  --green: #09613e;
+  font: 16px/1.4 DM, sans-serif;
+  color: var(--ink);
+  background: #eee9db;
+}
+body { margin: 0 }
+button, input, select { font: inherit; color: inherit }
+button, select { cursor: pointer }
+button { border: none; background: none }
+:focus-visible { outline: 3px solid #da6910; outline-offset: 2px }
+.wrap, .table-card { width: min(92%, 1120px); margin: auto }
+.mast { background: #111; color: var(--paper) }
+.mast .wrap, .table-toolbar, .pagination-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mast a, footer, .sort-button {
+  text-transform: uppercase;
+  font-size: .78rem;
+  letter-spacing: .12em;
+  font-weight: 850;
+}
+.mast a { color: inherit; text-decoration: none }
+.mast a:hover, .mast span { color: var(--gold) }
+.mast span { font-size: 1.15rem; margin-left: 4px }
+.mast img { display: block; width: 178px }
+.sleeve {
+  background: linear-gradient(105deg,#002e21a8,transparent), url('/brand/gbs-mid.jpg') left 55% / 170% auto #075038;
+  overflow: hidden;
+  border-bottom: 6px solid var(--gold);
+}
+.sleeve .wrap { position: relative; padding: clamp(32px,4vw,54px) 0 }
+h1 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  width: fit-content;
+  text-transform: uppercase;
+  font: 400 min(8.25vw,101px)/1.08 Anton,Impact,sans-serif;
+  color: var(--paper);
+  transform: rotate(-3deg) skew(-6deg);
+  text-shadow: .045em .05em #082c20;
+}
+h1 span { display: flex; align-items: center; gap: .16em; color: var(--gold) }
+h1 span::after {
+  content: '';
+  flex: 1;
+  height: .38em;
+  background: linear-gradient(currentColor 0 21%, transparent 21% 39%, currentColor 39% 60%, transparent 60% 79%, currentColor 79%);
+}
+.vinyl {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 40%;
+  aspect-ratio: 1;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  border: 5px solid #111;
+  box-shadow: -10px 15px 28px #00190eb0, inset 0 0 0 2px #404240;
+  background: repeating-radial-gradient(circle,transparent 0 2px,#0008 2px 3px,#fff1 3px 4px),
+    repeating-conic-gradient(from 20deg,#111 0deg,#343536 21deg,#121313 48deg,#050606 80deg,#484948 127deg,#101111 150deg,#111 180deg);
+}
+.vinyl .greenblood-badge {
+  --badge-size: 46%;
+  box-shadow: 0 0 0 3px var(--gold),0 0 0 13px #111,0 0 0 14px #555;
+}
+.table-card { background: var(--paper); margin-top: 26px; box-shadow: 0 4px 20px #3224000d; border: 1px solid #cdc8b9 }
+.table-toolbar { padding: 18px 24px; flex-direction: row-reverse }
+.page-size, .search-box { display: flex; align-items: center; gap: 10px; font-weight: 650 }
+.search-box { position: relative; width: min(430px,65%) }
+.search-box svg { position: absolute; left: 14px; color: var(--green); pointer-events: none }
+input, select { background: #fffdf7; border: 1px solid #aaa999; border-radius: 5px; height: 44px; padding: 0 12px }
+input { width: 100%; min-width: 0; padding-left: 45px; font-weight: 500 }
+input::placeholder { color: #666b61 }
+.song-table { width: 100%; border-spacing: 0; text-align: left; table-layout: fixed }
+thead { position: sticky; top: 0; z-index: 2 }
+th { background: #103d2e; color: white; padding: 0 }
+th:first-child { width: 11% }
+th:nth-child(2) { width: 30% }
+th:last-child { width: 22% }
+.sort-button { padding: 15px 14px; width: 100%; text-align: left }
+.sort-indicator { margin-left: 8px; color: #a6beae }
+[aria-sort] button, .is-active, .sort-button:hover { color: var(--gold) }
+td { padding: 13px 14px; border-bottom: 1px solid #ddd9cb; overflow-wrap: anywhere }
+td:first-child, th:first-child button { text-align: center }
+td:first-child:not(.empty-state) { font: 400 1.25rem Anton,sans-serif; color: var(--green) }
+td:nth-child(2) { font-weight: 750 }
+td:nth-child(4) { color: #54594f; font-size: .93rem }
+tbody tr:nth-child(even) { background: #f4f0e3 }
+tbody tr:hover { background: #ffedbb }
+.pagination-row { padding: 18px; flex-wrap: wrap }
+.pagination { display: flex; align-items: center; gap: 5px; flex-wrap: wrap }
+.pagination button, .status-message button { min-width: 36px; padding: 8px; font-weight: 700; border-radius: 4px }
+.pagination button:disabled { opacity: .45; cursor: default }
+.pagination button:enabled:hover { background: var(--gold); color: var(--ink) }
+.is-current, .status-message button { background: var(--green); color: white }
+.results-summary { margin: 0; font-size: .9rem }
+.empty-state, .status-message, footer { padding: 36px 12px; text-align: center }
+footer { color: var(--green); letter-spacing: .22em }
+@media (max-width: 850px) {
+  th:first-child { width: 15% }
+  .sort-button, td { padding-inline: 8px }
+  .pagination-row { justify-content: center }
+}
+@media (max-width: 660px) {
+  .mast img { width: 145px }
+  .sleeve .wrap { padding: 8vw 0 }
+  .vinyl { width: 45%; right: -6%; border-width: 2px }
+  .vinyl .greenblood-badge { box-shadow: 0 0 0 2px var(--gold),0 0 0 6px #111 }
+  .table-card { margin-top: 14px; width: 96% }
+  .table-toolbar { padding: 12px; flex-wrap: wrap; justify-content: flex-start }
+  .search-box { width: 100% }
+  .page-size { font-size: .88rem }
+  select { height: 36px }
+  table.song-table, thead, tbody { display: block }
+  thead tr { display: flex }
+  thead tr th:nth-child(n) { width: auto; flex: 1 }
+  .sort-button, th:first-child button { padding: 14px 0; font-size: .68rem; letter-spacing: .04em; text-align: center }
+  .sort-indicator { margin-left: 3px }
+  tbody tr { display: grid; grid-template-columns: 16% 1fr; padding: 12px 0; border-bottom: 1px solid #ddd9cb }
+  td { grid-column: 2; border: none; padding: 1px 10px 1px 0 }
+  td:first-child { grid-area: 1 / 1 / 4 / 2; align-self: center; padding: 0 }
+  td.empty-state { grid-column: 1 / -1; padding: 24px }
+  td:nth-child(4) { font-size: .82rem; margin-top: 3px }
+  .pagination { justify-content: center; gap: 2px; font-size: .88rem }
+  .pagination button { min-width: 30px; padding: 9px 5px }
+  .pagination-row { padding: 14px 4px }
+}
+
+.collection-bar { padding: 16px 22px; border-bottom: 1px solid #cdc8b9; background: #f5efdc }
+.collector, .collection-bar form, .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center }
+.collector strong { margin-right: auto; color: #103d2e; overflow-wrap: anywhere }
+.collection-bar form { align-items: end }
+.collection-bar form label { font-weight: 700; font-size: .9rem; flex: 1 1 200px; min-width: 0 }
+.collection-bar form input { margin-top: 5px }
+.collection-bar button { min-height: 42px; padding: 8px 14px; font-weight: 750; border-radius: 4px }
+.collection-bar button:hover { background: var(--gold); color: var(--ink) }
+.collection-bar .primary, .filters [aria-pressed=true] { background: var(--green); color: white }
+.collection-bar [role=alert] { color: #8b2111 }
+.filters { margin-top: 12px; gap: 2px }
+.collector progress, .own input { accent-color: var(--green) }
+.tracking th:last-child { width: 10%; text-align: center; font-size: .75rem; text-transform: uppercase }
+.tracking th:nth-child(4) { width: 19% }
+.own { padding: 0 }
+.own label { display: grid; place-items: center; min-height: 48px; cursor: pointer }
+.own input { width: 22px; height: 22px; cursor: pointer }
+.tracking tr:has(input:checked) { background: #dfebd7 }
+@media (max-width: 660px) {
+  .collection-bar { padding: 12px; font-size: .86rem }
+  .collector strong { width: 100% }
+  .collector progress { flex: 1; min-width: 40px; width: 70px }
+  .collection-bar button { padding-inline: 6px }
+  .filters { justify-content: space-between; font-size: .8rem }
+  .tracking tbody tr { grid-template-columns: 14% 1fr 46px }
+  .tracking .own { grid-area: 1 / 3 / 4 / 4; align-self: center }
+  .tracking th:last-child { display: grid; place-items: center; font-size: .61rem }
+  .tracking .sort-button { font-size: .61rem }
+}
